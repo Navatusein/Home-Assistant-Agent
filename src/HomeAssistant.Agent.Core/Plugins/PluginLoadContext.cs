@@ -53,9 +53,9 @@ internal class PluginLoadContext : AssemblyLoadContext
         //
         // "Ships" means this process can load it, not that a file of that name
         // sits in the folder: the app and the service share one folder but
-        // not their dependencies. The app brings Microsoft.Windows.SDK.NET, and
-        // the service, seeing the file, would refuse the plugin's own copy and
-        // then fail to load it.
+        // not their dependencies. An assembly only the app brings would sit
+        // in the folder, and the service, seeing the file, would refuse the
+        // plugin's own copy and then fail to load it.
         if (HostAssemblies.Contains(assemblyName.Name))
             return null;
 
